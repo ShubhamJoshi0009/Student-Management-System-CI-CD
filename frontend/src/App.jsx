@@ -2,8 +2,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./style.css";
 
-const API = "/api/students";
-const AUTH_API = "/api/auth";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+const API = `${API_BASE_URL}/students`;
+const AUTH_API = `${API_BASE_URL}/auth`;
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem("token") || "");
